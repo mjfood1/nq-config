@@ -42,7 +42,7 @@
 
         .hero img {
             display: block;
-            width: min(280px, 70vw);
+            width: min(180px, 70vw);
             height: auto;
             margin: 0 auto 24px;
             filter: drop-shadow(0 18px 30px rgba(0, 0, 0, .35));
@@ -66,6 +66,15 @@
             max-width: 720px;
             margin: 0 auto;
             padding: 28px 20px 56px;
+        }
+
+        .section-title {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--pink);
+            margin: 36px 0 14px;
         }
 
         .cards {
@@ -92,37 +101,234 @@
             color: rgba(36, 0, 48, .7);
         }
 
+        /* ===== Cards desplegables ===== */
+        .acc {
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: 0 10px 24px rgba(36, 0, 48, .08);
+            overflow: hidden;
+        }
+
+        .acc + .acc { margin-top: 14px; }
+
+        .acc summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 18px 52px 18px 20px;
+            font-size: 16px;
+            font-weight: 600;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: background .2s ease;
+        }
+
+        .acc summary::-webkit-details-marker { display: none; }
+
+        .acc summary:hover { background: rgba(225, 0, 117, .04); }
+
+        .acc summary::after {
+            content: "";
+            position: absolute;
+            right: 22px;
+            top: 50%;
+            width: 9px;
+            height: 9px;
+            border-right: 2px solid var(--pink);
+            border-bottom: 2px solid var(--pink);
+            transform: translateY(-70%) rotate(45deg);
+            transition: transform .25s ease;
+        }
+
+        .acc[open] summary::after {
+            transform: translateY(-30%) rotate(-135deg);
+        }
+
+        .acc[open] summary { background: rgba(225, 0, 117, .05); }
+
+        .acc-icon {
+            flex: 0 0 auto;
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: var(--soft);
+            color: var(--pink);
+            display: grid;
+            place-items: center;
+            font-size: 17px;
+        }
+
+        .acc-body {
+            padding: 0 20px 20px;
+            font-size: 15px;
+            line-height: 1.6;
+            color: rgba(36, 0, 48, .74);
+            animation: fade .25s ease;
+        }
+
+        @keyframes fade {
+            from { opacity: 0; transform: translateY(-4px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .acc-body ol,
+        .acc-body ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .acc-body li + li { margin-top: 8px; }
+
+        .acc-body strong { color: var(--dark); }
+
         .note {
             margin-top: 26px;
             text-align: center;
             font-size: 12px;
             color: rgba(36, 0, 48, .5);
         }
+
+        .disclaimer {
+            background: #fff6fa;
+            border: 1px solid rgba(225, 0, 117, .18);
+        }
     </style>
 </head>
 <body>
     <header class="hero">
         <span class="badge">NQ Wallet</span>
-        <img src="promo-bienvenida.png" alt="Haz crecer tu dinero">
-        <h1>Haz que tu dinero crezca</h1>
-        <p>Transfiere, recibe y organiza tu plata desde una sola app. Rápido, seguro y sin complicaciones.</p>
+        <img src="/logo_wallet.png" alt="Logo">
+        <h1>Wallet DEMO</h1>
+        <p>Transfiere y recibe desde una sola app. Rápido, seguro y sin complicaciones.</p>
     </header>
 
     <main class="wrap">
+        <!-- Beneficios -->
+        <p class="section-title">Beneficios</p>
         <div class="cards">
             <article class="card">
                 <h2>Transferencias al instante</h2>
-                <p>Envía dinero a tus contactos en segundos, sin filas ni trámites.</p>
+                <p>Envía dinero a tus contactos en segundos.</p>
             </article>
             <article class="card">
                 <h2>Paga con QR</h2>
                 <p>Escanea o comparte tu código y recibe pagos de forma fácil.</p>
             </article>
-            <article class="card">
-                <h2>Ahorra con propósito</h2>
-                <p>Crea metas, ponles fecha y sigue tu progreso desde la app.</p>
-            </article>
         </div>
+
+        <!-- Cómo usar -->
+        <p class="section-title">Cómo usar</p>
+        
+        <details class="acc" open>
+            <summary><span class="acc-icon">1</span> Solicita tu acceso por Telegram</summary>
+            <div class="acc-body">
+                <p>Esta es una <strong>demo privada</strong>: no hay registro público. Para obtener un usuario y una clave, escríbele al administrador en Telegram:</p>
+                <p><strong>👉 <a href="https://t.me/Dark1522" target="_blank" rel="noopener" style="color: var(--pink); font-weight: 600;">t.me/Dark1522</a></strong></p>
+                <p>Cuando recibas tus credenciales, ya puedes iniciar sesión en la app.</p>
+            </div>
+        </details>
+        
+        <details class="acc">
+            <summary><span class="acc-icon">2</span> Inicia sesión en la wallet</summary>
+            <div class="acc-body">
+                <ul>
+                    <li>Abre la app e ingresa el <strong>usuario</strong> y la <strong>clave</strong> que te entregaron por Telegram.</li>
+                    <li>Al entrar verás una interfaz similar a una billetera real, con tu saldo y tus opciones principales.</li>
+                </ul>
+            </div>
+        </details>
+        
+        <details class="acc">
+            <summary><span class="acc-icon">3</span> Consulta tu saldo</summary>
+            <div class="acc-body">
+                <p>En la pantalla principal puedes ver el <strong>saldo disponible</strong> de la demo. Recuerda que este saldo es ficticio y solo sirve para probar el comportamiento de la wallet.</p>
+                <p>Si necesitas cargar saldo para probar, debes solicitarlo al administrador por Telegram: <a href="https://t.me/Dark1522" target="_blank" rel="noopener" style="color: var(--pink); font-weight: 600;">t.me/Dark1522</a>.</p>
+            </div>
+        </details>
+        
+        <details class="acc">
+            <summary><span class="acc-icon">4</span> Registra destinatarios</summary>
+            <div class="acc-body">
+                <p>Antes de transferir, registra al destinatario <strong>la primera vez</strong>:</p>
+                <ol>
+                    <li>Entra a la opción de <strong>transferencias</strong>.</li>
+                    <li>Agrega el número del destinatario y guárdalo.</li>
+                    <li>Después solo escribes el número y aparecerá automáticamente, listo para transferir por número o por QR.</li>
+                </ol>
+            </div>
+        </details>
+        
+        <details class="acc">
+            <summary><span class="acc-icon">5</span> Transfiere por número o por QR</summary>
+            <div class="acc-body">
+                <ul>
+                    <li><strong>Por número:</strong> selecciona un destinatario ya registrado, ingresa el monto y confirma.</li>
+                    <li><strong>Por QR:</strong> escanea el código del destinatario o comparte el tuyo para recibir.</li>
+                    <li>Cada operación genera un <strong>comprobante</strong> que puedes consultar después.</li>
+                </ul>
+            </div>
+        </details>
+        
+        <details class="acc">
+            <summary><span class="acc-icon">6</span> Revisa movimientos y comprobantes</summary>
+            <div class="acc-body">
+                <ul>
+                    <li><strong>Movimientos:</strong> historial de transferencias enviadas y recibidas dentro de la demo.</li>
+                    <li><strong>Comprobantes:</strong> detalle de cada operación para verificar montos, destinatario y fecha.</li>
+                    <li><strong>Comprueba pagos y envíos:</strong> desde la opción "comprueba un pago" puedes ver la información de una transferencia.</li>
+                </ul>
+            </div>
+        </details>
+        
+        <!-- Sobre NQ Wallet -->
+        <p class="section-title">Sobre NQ Wallet</p>
+        
+        <details class="acc">
+            <summary><span class="acc-icon">💜</span> ¿Qué es NQ Wallet?</summary>
+            <div class="acc-body">
+                <p>NQ Wallet es una <strong>demo de billetera digital</strong> creada para mostrar cómo funciona una wallet real: consultar saldo, transferir por número o QR, revisar movimientos y generar comprobantes, todo desde una interfaz simple y familiar.</p>
+                <p>El acceso es privado: los usuarios y claves se solicitan al administrador por Telegram.</p>
+            </div>
+        </details>
+        
+        <details class="acc">
+            <summary><span class="acc-icon">🧪</span> ¿Qué puedes probar en la demo?</summary>
+            <div class="acc-body">
+                <ul>
+                    <li>Ver el saldo disponible.</li>
+                    <li>Registrar destinatarios por número.</li>
+                    <li>Transferir por número o por QR.</li>
+                    <li>Consultar movimientos y comprobantes de cada operación.</li>
+                </ul>
+            </div>
+        </details>
+        
+        <details class="acc">
+            <summary><span class="acc-icon">🔐</span> Acceso y soporte</summary>
+            <div class="acc-body">
+                <p>No existe registro público. Para crear tu usuario, cargar saldo de prueba o recibir soporte, contacta al administrador en Telegram:</p>
+                <p><strong>👉 <a href="https://t.me/Dark1522" target="_blank" rel="noopener" style="color: var(--pink); font-weight: 600;">t.me/Dark1522</a></strong></p>
+            </div>
+        </details>
+        
+        <!-- Descargo de responsabilidad -->
+        <p class="section-title">Descargo de responsabilidad</p>
+        
+        <details class="acc disclaimer">
+            <summary><span class="acc-icon">⚠️</span> Aviso importante</summary>
+            <div class="acc-body">
+                <p><strong>NQ Wallet es únicamente una demo educativa.</strong> No envía ni recibe dinero real y no está conectada a ningún sistema financiero.</p>
+                <ul>
+                    <li>El saldo, las transferencias y los comprobantes son <strong>simulaciones</strong> para mostrar el comportamiento de una wallet real.</li>
+                    <li>No es un banco, no está regulada como entidad financiera y no ofrece servicios de inversión.</li>
+                    <li>No compartas información personal sensible ni uses datos reales dentro de la demo.</li>
+                    <li>Si deseas usar una billetera digital real, verifica que esté autorizada por la autoridad financiera de tu país.</li>
+                    <li>El uso de esta demo es responsabilidad exclusiva de quien la utiliza.</li>
+                </ul>
+            </div>
+        </details>
+
         <p class="note">Demo educativa. No es un servicio financiero real.</p>
     </main>
 </body>
