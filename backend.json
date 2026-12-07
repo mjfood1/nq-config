@@ -3,5 +3,17 @@
   "url": "https://demo-glar.onrender.com/api/v1",
   "apiVersion": "v1",
   "maintenance": false,
-  "message": ""
+  "message": "",
+  "announcements": [
+    {
+      "id": "bienvenida-nq-2026-12",
+      "title": "¡Bienvenido a NQ Wallet!",
+      "message": "Haz tus transferencias y descubre los beneficios que tenemos para ti.",
+      "image": "https://mjfood1.github.io/nq-config/promo-bienvenida.png",
+      "buttonText": "Ver beneficios",
+      "buttonUrl": "https://mjfood1.github.io/nq-config/promo-bienvenida.html",
+      "active": true,
+      "priority": 10
+    }
+  ]
 }

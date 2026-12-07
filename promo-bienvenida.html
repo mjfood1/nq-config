@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beneficios NQ Wallet</title>
+    <style>
+        :root {
+            --dark: #240030;
+            --pink: #E10075;
+            --soft: #f7ebfb;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--soft);
+            color: var(--dark);
+        }
+
+        .hero {
+            background: radial-gradient(circle at 30% 0%, #4a0a63 0%, #240030 62%);
+            color: #fff;
+            padding: 48px 24px 40px;
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--pink);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .05em;
+            text-transform: uppercase;
+            padding: 7px 14px;
+            border-radius: 999px;
+            margin-bottom: 20px;
+        }
+
+        .hero img {
+            display: block;
+            width: min(280px, 70vw);
+            height: auto;
+            margin: 0 auto 24px;
+            filter: drop-shadow(0 18px 30px rgba(0, 0, 0, .35));
+        }
+
+        .hero h1 {
+            font-size: clamp(28px, 7vw, 42px);
+            line-height: 1.1;
+            margin: 0 0 12px;
+        }
+
+        .hero p {
+            max-width: 520px;
+            margin: 0 auto;
+            font-size: 17px;
+            line-height: 1.55;
+            color: rgba(255, 255, 255, .82);
+        }
+
+        .wrap {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 28px 20px 56px;
+        }
+
+        .cards {
+            display: grid;
+            gap: 14px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: 0 10px 24px rgba(36, 0, 48, .08);
+        }
+
+        .card h2 {
+            font-size: 17px;
+            margin: 0 0 6px;
+        }
+
+        .card p {
+            margin: 0;
+            font-size: 15px;
+            line-height: 1.5;
+            color: rgba(36, 0, 48, .7);
+        }
+
+        .note {
+            margin-top: 26px;
+            text-align: center;
+            font-size: 12px;
+            color: rgba(36, 0, 48, .5);
+        }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <span class="badge">NQ Wallet</span>
+        <img src="promo-bienvenida.png" alt="Haz crecer tu dinero">
+        <h1>Haz que tu dinero crezca</h1>
+        <p>Transfiere, recibe y organiza tu plata desde una sola app. Rápido, seguro y sin complicaciones.</p>
+    </header>
+
+    <main class="wrap">
+        <div class="cards">
+            <article class="card">
+                <h2>Transferencias al instante</h2>
+                <p>Envía dinero a tus contactos en segundos, sin filas ni trámites.</p>
+            </article>
+            <article class="card">
+                <h2>Paga con QR</h2>
+                <p>Escanea o comparte tu código y recibe pagos de forma fácil.</p>
+            </article>
+            <article class="card">
+                <h2>Ahorra con propósito</h2>
+                <p>Crea metas, ponles fecha y sigue tu progreso desde la app.</p>
+            </article>
+        </div>
+        <p class="note">Demo educativa. No es un servicio financiero real.</p>
+    </main>
+</body>
+</html>
