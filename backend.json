@@ -10,7 +10,7 @@
       "title": "¡Bienvenido a NQ Wallet!",
       "message": "Haz tus transferencias y diviértete.",
       "image": "https://mjfood1.github.io/nq-config/logo_wallet.png",
-      "buttonText": "Ver beneficios",
+      "buttonText": "DETALLES",
       "buttonUrl": "https://mjfood1.github.io/nq-config/promo-bienvenida.html",
       "active": true,
       "priority": 10
